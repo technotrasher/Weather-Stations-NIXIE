@@ -65,25 +65,27 @@ void setup() {
 
   // установка времени вручную
   //RTC_time.s = 0; //секунда
-  //RTC_time.m = 06; //минута
-  //RTC_time.h = 23;  //час
-  //TC_time.MM = 07; //месяц
-  //RTC_time.DD = 13; //день
-  //RTC_time.YY = 2024; // год
+  //RTC_time.m = 17; //минута
+  //RTC_time.h = 9;  //час
+  //RTC_time.MM = 12; //месяц
+  //RTC_time.DD = 5; //день
+  //RTC_time.YY = 2026; // год
   //sendTime();
   // - после отправки закоментировать и прошить.
 
   //кнопки
-  //btnSet.setType(LOW_PULL);
-  btnSet.setDebounce(180);        // настройка антидребезга (по умолчанию 80 мс)
+  btnSet.setType(HIGH_PULL);
+  btnSet.setDebounce(100);        // настройка антидребезга (по умолчанию 80 мс)
   //btnSet.setTimeout(600);        // настройка таймаута на удержание (по умолчанию 500 мс)
   //btnSet.setClickTimeout(600);   // настройка таймаута между кликами (по умолчанию 300 мс)
 
+  btnUp.setType(HIGH_PULL);
   btnUp.setDebounce(100);        // настройка антидребезга (по умолчанию 80 мс)
   //btnUp.setTimeout(500);        // настройка таймаута на удержание (по умолчанию 500 мс)
   //btnUp.setClickTimeout(600);   // настройка таймаута между кликами (по умолчанию 300 мс)
 
-  btnDwn.setDebounce(200);        // настройка антидребезга (по умолчанию 80 мс)
+  btnDwn.setType(HIGH_PULL);
+  btnDwn.setDebounce(100);        // настройка антидребезга (по умолчанию 80 мс)
   //btnDwn.setTimeout(500);        // настройка таймаута на удержание (по умолчанию 500 мс)
   //btnDwn.setClickTimeout(600);   // настройка таймаута между кликами (по умолчанию 300 мс)
 

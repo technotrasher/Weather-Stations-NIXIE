@@ -53,13 +53,13 @@ void realtime() {
   if (GetResponse("AT", "OK", 300)) {           // проверка ESP
     GetResponse("AT+RST", "OK", 2000);          // перезагрузка ESP AT+RST
     //GetResponse("AT+RESTORE", "OK", 2000);    // перезагрузка заводские настройки
-    GetResponse("AT+CWMODE_CUR=1", "OK", 500);  // режим клиента 300
+    GetResponse("AT+CWMODE=1", "OK", 500);  // режим клиента 300
     //GetResponse("AT+CSYSWDTENABLE", "OK", 300); // сторожевой таймер AT+CSYSWDTDISABLE — деактивировать.
     //GetResponse("AT+CIPMUX=0", "OK", 300);                                    // режим одного соединения.
-    if (GetResponse("AT+CWJAP_CUR=\"wifi\",\"password\"", "OK", 6500)) {  // подключаемся к домашнему роутеру!!!!!! изменить на свои wifi и password
+    if (GetResponse("AT+CWJAP=\"Persik2\",\"!kuropatochkin!\"", "OK", 6500)) {  // подключаемся к домашнему роутеру!!!!!! изменить на свои wifi и password
       //GetResponse("AT+PING=\"google.com\"", "OK", 500);                                                            // для теста.
       TimerFreeTone(PIEZO_PORT, 1000, 150, 5);                                                                     // звук подключения
-      if (GetResponse("AT+CIPSNTPCFG=1,2,\"0.pool.ntp.org\",\"1.pool.ntp.org\",\"2.pool.ntp.org\"", "OK", 500)) {  // подключиться к серверам
+      if (GetResponse("AT+CIPSNTPCFG=1,2,\"ntp1.time.in.ua\",\"ntp2.time.in.ua\",\"ntp3.time.in.ua\"", "OK", 500)) {  // подключиться к серверам
         _delay_ms(500);                                                                                            // задержка обязательна если тупит провайдер.
         //Serial.println("TIME SERVERS SET "); // для отладки обязательно
         if (GetResponse("AT+CIPSNTPTIME?", "OK", 500)) {  // - запрос времени!

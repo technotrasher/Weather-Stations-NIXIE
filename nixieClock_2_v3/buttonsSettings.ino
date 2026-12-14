@@ -15,8 +15,10 @@ void settingsTick() {
         anodeStates[2] = 1;
         anodeStates[3] = 1;
         anodeStates[4] = 1;
+
         anodeStates[5] = 1;
       } else {
+
         if (!currentDigit) {
           anodeStates[0] = 0;
           anodeStates[1] = 0;
@@ -31,15 +33,21 @@ void settingsTick() {
 
 void buttonsTick() {
   uint16_t analog = analogRead(BTN);
-  _delay_us(100);
+    _delay_us(100);
 
   //Serial.println(String(analog) + " подстройка нажатия кнопки");  //bebug
-  //btnSet.tick(analog > 700 && analog < 800);                      //set желтая
-  //btnUp.tick(analog > 400 && analog < 500);                       //  + черная
-  //btnDwn.tick(analog >= 0 && analog < 50);                      // - красная
-  btnSet.tick(analog > 450 && analog < 600);                      //set желтая
-  btnDwn.tick(analog > 360 && analog < 400);                       //  - черная
-  btnUp.tick(analog >= 200 && analog < 300);                      // + красная
+  //V1
+  //btnSet.tick(analog > 450 && analog < 550);                      //set белая
+  //btnUp.tick(analog > 200 && analog < 250);                       //  + желтая
+  //btnDwn.tick(analog > 350 && analog < 450);                      // - черная
+  //V2
+  btnSet.tick(analog > 500 && analog < 650);                      //set белая
+  btnUp.tick(analog > 100 && analog < 200);                       //  + зеленая
+  btnDwn.tick(analog > 350 && analog < 450);                      // - красная
+  //V3
+  //btnSet.tick(analog > 350 && analog < 450);                      //set черная
+  //btnDwn.tick(analog > 250 && analog < 350);                       //  - красная
+  //btnUp.tick(analog > 100 && analog < 200);                      // + синяя
 
   if (curMode == 1) {
     if (btnDwn.isClick()) {  //  клик по правой кнопке в режиме настройки часов
@@ -113,6 +121,14 @@ void buttonsTick() {
       SHOW_ESP = !SHOW_ESP;
       EEPROM_UpdateByte(2, SHOW_ESP);
       Serial.println(String(SHOW_ESP) + " = SHOW_ESP");
+      setLedBright(250);
+      if (SHOW_ESP == 1) {
+      setLedHue(0, 96, WHITE_ON);  // зелёный первый светодиод
+      } else {
+        setLedHue(0, 0, WHITE_ON);  // красный первый светодиод
+      }
+      showLeds();
+      _delay_us(200);
     }
 
     // перевод зима лето вручную
@@ -121,6 +137,14 @@ void buttonsTick() {
       esptime = !esptime;
       EEPROM_UpdateByte(3, esptime);
       Serial.println(String(esptime) + " = esptime");
+      setLedBright(250);
+      if (esptime == 1) {
+      setLedHue(1, 96, WHITE_ON);  // зеленый второй светодиод
+      } else {
+        setLedHue(1, 0, WHITE_ON);  // красный второй светодиод
+      }
+      showLeds();
+      _delay_us(200);
     }
 
     // отключение эффкта секунд
